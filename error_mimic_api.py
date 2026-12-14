@@ -8,8 +8,10 @@ import urllib.request
 from datetime import datetime, timezone
 
 traces_url = os.getenv(
-    OTEL_EXPORTER_OTLP_TRACES_ENDPOINT= "http://localhost:4318/v1/traces",
+    "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
+    "http://localhost:4318/v1/traces",
 )
+
 service_name = os.getenv("OTEL_SERVICE_NAME", "api-gateway-sim")
 
 endpoints = [
