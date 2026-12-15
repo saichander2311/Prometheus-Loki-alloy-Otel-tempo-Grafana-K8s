@@ -16,7 +16,7 @@ This guide documents the end-to-end deployment of a full observability stack (**
   * **OpenTelemetry Collector:** OTLP trace receiver and exporter to Tempo (`open-telemetry/opentelemetry-collector`)
   * **Grafana:** Unified visualization, exploration, and alerting UI (`grafana/grafana`)
 
-![GitHub Repository Overview](images/01-github-repo.png)
+<img width="940" height="398" alt="image" src="https://github.com/user-attachments/assets/09357e51-eb03-4fc8-a823-fa2d69bf2b5f" />
 
 ---
 
@@ -28,7 +28,7 @@ Launch your Killercoda Kubernetes playground and confirm that the control-plane 
 kubectl get nodes
 ```
 
-![Check Kubernetes Nodes](images/02-kubectl-get-nodes.png)
+<img width="831" height="106" alt="image" src="https://github.com/user-attachments/assets/0c6fc06b-d7c1-4dd1-8bc0-272d74297f2b" />
 
 ---
 
@@ -42,9 +42,9 @@ cd Prometheus-Loki-alloy-Otel-tempo-Grafana-K8s/
 ls
 ```
 
-![Clone Repository](images/03-git-clone-repo.png)
+<img width="940" height="141" alt="image" src="https://github.com/user-attachments/assets/f7494596-80ea-4215-bfbc-2c44c36169e9" />
 
-![List Repository Files](images/04-list-repo-files.png)
+<img width="940" height="159" alt="image" src="https://github.com/user-attachments/assets/33aaf643-00ac-4163-911e-d395f31d3a6c" />
 
 ---
 
@@ -58,7 +58,7 @@ chmod 700 get_helm.sh
 ./get_helm.sh
 ```
 
-![Install Helm](images/05-install-helm.png)
+<img width="940" height="218" alt="image" src="https://github.com/user-attachments/assets/fbe2f9d6-8222-4e32-9a25-93f8313d1432" />
 
 ---
 
@@ -73,7 +73,7 @@ helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm
 helm repo update
 ```
 
-![Add and Update Helm Repos](images/06-helm-repo-add-update.png)
+<img width="940" height="201" alt="image" src="https://github.com/user-attachments/assets/ac9054f6-44bd-4d19-a93d-8348bdec56d1" />
 
 Verify the configured Helm repositories:
 
@@ -81,7 +81,7 @@ Verify the configured Helm repositories:
 helm repo list
 ```
 
-![Verify Helm Repo List](images/07-helm-repo-list.png)
+<img width="940" height="118" alt="image" src="https://github.com/user-attachments/assets/d1ffa723-58c6-4726-af0b-8f127794a986" />
 
 ---
 
@@ -94,7 +94,7 @@ kubectl create namespace monitoring
 kubectl get ns
 ```
 
-![Create Monitoring Namespace](images/08-create-namespace.png)
+<img width="940" height="245" alt="image" src="https://github.com/user-attachments/assets/a5b08e96-ad29-48f7-a2cf-eca6d8bc2b67" />
 
 ---
 
@@ -108,7 +108,7 @@ Install each component into the `monitoring` namespace using its corresponding c
 helm upgrade --install prometheus prometheus-community/prometheus   --namespace monitoring   --values Prometheus-values.yaml
 ```
 
-![Install Prometheus](images/09-install-prometheus.png)
+<img width="940" height="449" alt="image" src="https://github.com/user-attachments/assets/cac0e64b-fa0d-459f-89a6-69d7c356e9cb" />
 
 ### 6.2 Install Loki
 
@@ -116,7 +116,7 @@ helm upgrade --install prometheus prometheus-community/prometheus   --namespace 
 helm upgrade --install loki grafana/loki   --namespace monitoring   --values Loki-values.yaml
 ```
 
-![Install Loki](images/10-install-loki.png)
+<img width="940" height="515" alt="image" src="https://github.com/user-attachments/assets/4c12e9b5-9e82-4ed7-8c10-44eef191b356" />
 
 ### 6.3 Install Tempo
 
@@ -124,7 +124,7 @@ helm upgrade --install loki grafana/loki   --namespace monitoring   --values Lok
 helm upgrade --install tempo grafana/tempo   --namespace monitoring   --values Tempo-values.yaml
 ```
 
-![Install Tempo](images/11-install-tempo.png)
+<img width="940" height="150" alt="image" src="https://github.com/user-attachments/assets/ff70c64f-4e04-41f2-9c37-469d387bf859" />
 
 ### 6.4 Install Grafana
 
@@ -132,7 +132,7 @@ helm upgrade --install tempo grafana/tempo   --namespace monitoring   --values T
 helm upgrade --install grafana grafana/grafana   --namespace monitoring   --values Grafana-values.yaml
 ```
 
-![Install Grafana](images/12-install-grafana.png)
+<img width="940" height="446" alt="image" src="https://github.com/user-attachments/assets/aa25298f-e56d-48cb-9cba-274d3e924110" />
 
 Retrieve the auto-generated Grafana `admin` password:
 
@@ -146,7 +146,7 @@ kubectl get secret --namespace monitoring grafana -o jsonpath="{.data.admin-pass
 helm upgrade --install alloy grafana/alloy   --namespace monitoring   --values Alloy-values.yaml
 ```
 
-![Install Grafana Alloy](images/13-install-alloy.png)
+<img width="940" height="175" alt="image" src="https://github.com/user-attachments/assets/38c5f562-8845-4311-9c97-9c18e8d7a892" />
 
 ### 6.6 Install OpenTelemetry Collector
 
@@ -154,7 +154,7 @@ helm upgrade --install alloy grafana/alloy   --namespace monitoring   --values A
 helm upgrade --install otel-collector open-telemetry/opentelemetry-collector   --namespace monitoring   --values Otel-values.yaml
 ```
 
-![Install OpenTelemetry Collector](images/14-install-otel-collector.png)
+<img width="940" height="161" alt="image" src="https://github.com/user-attachments/assets/26e590c8-b809-477d-81de-051ccd31e1e5" />
 
 ---
 
@@ -166,7 +166,7 @@ Wait until every pod in the `monitoring` namespace reaches the `Running` state:
 kubectl get pods -n monitoring
 ```
 
-![Verify Running Pods](images/15-kubectl-get-pods.png)
+<img width="940" height="230" alt="image" src="https://github.com/user-attachments/assets/f93a0dbc-65ba-4277-ab13-e96a1f18fe7f" />
 
 ---
 
@@ -179,7 +179,7 @@ nohup kubectl port-forward --address 0.0.0.0 -n monitoring svc/grafana 3000:80 >
 nohup kubectl port-forward --address 0.0.0.0 -n monitoring svc/otel-collector-opentelemetry-collector 4318:4318 > /dev/null 2>&1 &
 ```
 
-![Port-Forward Grafana and OTel Collector](images/16-port-forward-services.png)
+<img width="940" height="92" alt="image" src="https://github.com/user-attachments/assets/cd41a257-2d2e-4b92-8f51-4b6acee59125" />
 
 ---
 
@@ -195,7 +195,7 @@ OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://localhost:4318/v1/traces" python3 err
 
 Confirm that each log line outputs `"exported": true` along with a 32-character `trace_id`:
 
-![Run Python Trace Generator](images/17-run-python-app.png)
+<img width="940" height="324" alt="image" src="https://github.com/user-attachments/assets/2d69d604-4748-4885-9c66-311bf9ba424f" />
 
 ---
 
@@ -203,15 +203,15 @@ Confirm that each log line outputs `"exported": true` along with a 32-character 
 
 1. Click the **hamburger menu (`☰`)** in the top-right corner of Killercoda and select **Traffic / Ports**.
 
-![Open Traffic Ports Menu](images/18-killercoda-traffic-menu.png)
+<img width="940" height="368" alt="image" src="https://github.com/user-attachments/assets/59269bf7-1e86-4e54-9131-477520290011" />
 
 2. Under **Custom Ports**, enter **`3000`** and click **Access**.
 
-![Access Custom Port 3000](images/19-killercoda-port-3000.png)
+<img width="940" height="420" alt="image" src="https://github.com/user-attachments/assets/f1735df7-93df-486e-a0c1-cb88fd06af94" />
 
 3. Log in to Grafana using username **`admin`** and the password retrieved in Step 6.4.
 
-![Grafana Login Screen](images/21-grafana-login.png)
+<img width="940" height="417" alt="image" src="https://github.com/user-attachments/assets/d138b956-fec5-4a1d-9bbd-8c15e1c5b7fd" />
 
 *(Reference: Complete terminal command history from the Killercoda session)*
 
@@ -226,21 +226,21 @@ Confirm that each log line outputs `"exported": true` along with a 32-character 
 1. Navigate to **Explore** -> select **Prometheus** as the data source.
 2. Run the query `up` to verify active scrape targets across the Kubernetes nodes and services.
 
-![Prometheus Metrics in Grafana](images/22-grafana-prometheus-up.png)
+<img width="940" height="439" alt="image" src="https://github.com/user-attachments/assets/344370b3-eb50-4644-ac5e-d4ff91558c63" />
 
 ### 11.2 Query Logs with LogQL (Loki)
 
 1. Switch the data source to **Loki**.
 2. Run `{namespace="monitoring"}` to view aggregated logs collected by Grafana Alloy.
 
-![Loki Logs in Grafana](images/23-grafana-loki-logs.png)
+<img width="940" height="441" alt="image" src="https://github.com/user-attachments/assets/42f7bdd3-6512-405c-91d2-8318ec796ff2" />
 
 ### 11.3 Query Distributed Traces with TraceQL (Tempo)
 
 1. Switch the data source to **Tempo** and select the **TraceQL** query tab.
 2. Run `{ resource.service.name = "api-gateway-sim" }` to inspect incoming traces, durations, and HTTP route spans from `error_mimic_api.py`.
 
-![Tempo Traces in Grafana](images/24-grafana-tempo-traces.png)
+<img width="940" height="447" alt="image" src="https://github.com/user-attachments/assets/a67c8116-faf0-44c5-a0e9-3f388874c7fc" />
 
 ---
 
@@ -248,18 +248,18 @@ Confirm that each log line outputs `"exported": true` along with a 32-character 
 
 1. Navigate to **Alerting -> Contact points** in the left sidebar.
 
-![Grafana Contact Points](images/25-grafana-contact-points.png)
+<img width="940" height="358" alt="image" src="https://github.com/user-attachments/assets/092c5ad1-f985-4e20-a90d-c2360b459b7f" />
 
 2. Click **+ Create contact point**, enter a **Name** (e.g., `touch`), select **Microsoft Teams** under **Integration**, and paste your Teams incoming webhook/workflow **URL**.
 
-![Create Microsoft Teams Contact Point](images/26-grafana-create-contact-point.png)
+<img width="940" height="441" alt="image" src="https://github.com/user-attachments/assets/bcb0db7b-ad48-4b63-8f28-5c5f8148081b" />
 
 3. Click **Test** and then **Send test notification** to verify webhook delivery.
 
-![Send Test Notification](images/27-grafana-test-notification-modal.png)
+<img width="940" height="440" alt="image" src="https://github.com/user-attachments/assets/83291faf-b22f-4906-b4c1-58a60420fd98" />
 
 4. Confirm the banner displays **`Test notification sent successfully`** and verify the alert card arrives in your Microsoft Teams channel.
 
-![Test Notification Sent Successfully](images/28-grafana-test-notification-success.png)
+<img width="940" height="443" alt="image" src="https://github.com/user-attachments/assets/04d0d6da-f2e9-4b80-aaf3-e2956f451c9b" />
 
-![Alert Received in Microsoft Teams](images/29-msteams-alert-received.png)
+<img width="940" height="648" alt="image" src="https://github.com/user-attachments/assets/6bfabb41-63ca-44a4-a4bd-ced7c89f3691" />
