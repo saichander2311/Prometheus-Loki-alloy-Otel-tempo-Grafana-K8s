@@ -215,7 +215,7 @@ Confirm that each log line outputs `"exported": true` along with a 32-character 
 
 *(Reference: Complete terminal command history from the Killercoda session)*
 
-![Terminal Command History](images/20-terminal-history.png)
+<img width="940" height="613" alt="image" src="https://github.com/user-attachments/assets/4033d48e-25ed-4e28-87e3-18ddb6b2da17" />
 
 ---
 
